@@ -1,60 +1,70 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { D } from './i18n';
+import { useEffect, useRef, useState } from 'react';
+import { CONTENT } from './content';
+import { usePath, match } from './lib/router.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import ChatWidget from './components/chat/ChatWidget.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
-import Method from './pages/Method.jsx';
-import Projects from './pages/Projects.jsx';
+import ServiceDetail from './pages/ServiceDetail.jsx';
+import Work from './pages/Work.jsx';
+import CaseStudy from './pages/CaseStudy.jsx';
+import Approach from './pages/Approach.jsx';
+import Company from './pages/Company.jsx';
 import Contact from './pages/Contact.jsx';
-import Team from './pages/Team.jsx';
-import { TEAM } from './portfolio/people.js';
+import NotFound from './pages/NotFound.jsx';
 
-const PortfolioPage = lazy(() => import('./portfolio/PortfolioPage.jsx'));
+const ROUTES = [
+  ['/', Home],
+  ['/services', Services],
+  ['/services/:slug', ServiceDetail],
+  ['/work', Work],
+  ['/work/:slug', CaseStudy],
+  ['/approach', Approach],
+  ['/company', Company],
+  ['/contact', Contact],
+];
 
-const PAGES = { services: Services, method: Method, projects: Projects, contact: Contact, team: Team };
-// #team/<id> : portfolio d'un membre de l'équipe.
-const readPage = () => { const h = location.hash.slice(1); return PAGES[h] || TEAM.some(id => h === 'team/' + id) ? h : 'home'; };
-const stored = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } };
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } };
 
 export default function App() {
-  const [lang, setLangState] = useState(() => (D[stored('af-lang')] ? stored('af-lang') : 'fr'));
-  const [theme, setThemeState] = useState(() => (stored('af-theme') === 'light' ? 'light' : 'dark'));
-  const [page, setPage] = useState(readPage);
-  const [menu, setMenu] = useState(false);
+  const path = usePath();
+  const [lang, setLangState] = useState(() => (CONTENT[read('af-lang')] ? read('af-lang') : 'fr'));
+  const main = useRef(null);
+  const first = useRef(true);
+  const t = CONTENT[lang];
 
-  // Navigation par ancre (#services, #method…) comme la maquette d'origine.
-  useEffect(() => {
-    const read = () => { setPage(readPage()); setMenu(false); window.scrollTo(0, 0); };
-    addEventListener('hashchange', read);
-    return () => removeEventListener('hashchange', read);
-  }, []);
+  const setLang = l => { write('af-lang', l); setLangState(l); };
 
   useEffect(() => {
-    document.body.style.background = theme === 'light' ? '#F7F8FB' : '#07090F';
     document.documentElement.lang = lang;
-  }, [theme, lang]);
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
 
-  const setLang = c => { store('af-lang', c); setLangState(c); };
-  const toggleTheme = () => { const th = theme === 'light' ? 'dark' : 'light'; store('af-theme', th); setThemeState(th); };
+  // Changement de page : retour en haut (ou vers l'ancre), focus sur le contenu pour les lecteurs d'écran.
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+  }, [path]);
 
-  const t = D[lang];
-  const ctx = { t, lang, theme };
-  const Page = PAGES[page] || Home;
-  const member = page.startsWith('team/') ? page.slice(5) : null;
+  const found = match(path, ROUTES);
+  const Page = found ? found.page : NotFound;
 
   return (
-    <div className={'app' + (menu ? ' menu-open' : '')} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang} data-theme={theme}>
-      <Header {...ctx} page={page} menu={menu} setMenu={setMenu} setLang={setLang} toggleTheme={toggleTheme} />
-      <main id="top">
-        {member
-          ? <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><PortfolioPage key={member} id={member} /></Suspense>
-          : <Page key={page === 'contact' ? lang : page} {...ctx} />}
+    <>
+      <a className="skip" href="#main">{t.ui.skip}</a>
+      <Header t={t} lang={lang} setLang={setLang} path={path} />
+      <main id="main" ref={main} tabIndex={-1}>
+        <Page key={path} t={t} lang={lang} params={found?.params || {}} />
       </main>
-      <Footer t={t} />
-      <ChatWidget lang={lang} store={store} stored={stored} />
-    </div>
+      <Footer t={t} lang={lang} setLang={setLang} />
+    </>
   );
+}
+
+// Titre de l'onglet, appelé par chaque page.
+export function useTitle(t, title) {
+  useEffect(() => { document.title = title ? `${title} — Atlas NéoDig` : t.meta.title; }, [t, title]);
 }

@@ -1,98 +1,80 @@
 import { useState } from 'react';
-import { CITIES } from '../i18n';
-import { Icon, Send } from '../components/Icons.jsx';
-import './Contact.css';
+import { useTitle } from '../App.jsx';
+import { EMAIL, PHONE, SITE, WHATSAPP } from '../config.js';
+import { Arrow } from '../components/Icons.jsx';
+import { PageHead } from '../components/Blocks.jsx';
 
-// À remplacer par les vraies coordonnées.
-const EMAIL = '[YOUR EMAIL]';
-const PHONE = '[YOUR NUMBER]';
+// Sans serveur, le formulaire prépare un e-mail dans la messagerie du visiteur.
+// Pour un envoi direct, brancher `submit` sur un service (Formspree, n8n, API).
+export default function Contact({ t }) {
+  const c = t.contact, f = c.form;
+  useTitle(t, t.nav.contact);
+  const [v, setV] = useState({ name: '', company: '', email: '', service: '', message: '' });
+  const set = k => e => setV({ ...v, [k]: e.target.value });
 
-export default function Contact({ t, lang, theme }) {
-  const [sent, setSent] = useState(false);
-  const [city, setCity] = useState('all');
-
-  const info = [
-    { k: t.ck[0], v: EMAIL, dir: 'ltr', icon: 'M3 6h18v12H3zM3 7l9 6 9-6' },
-    { k: t.ck[1], v: PHONE, dir: 'ltr', icon: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' },
-    { k: t.ck[2], v: t.loc, dir: 'auto', icon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  ];
-
-  // shortcut: le formulaire affiche seulement un message de confirmation, rien n'est envoyé ; brancher un service (e-mail, API, n8n) avant la mise en ligne.
-  const submit = e => { e.preventDefault(); setSent(true); };
+  const submit = e => {
+    e.preventDefault();
+    const subject = `[Atlas NéoDig] ${v.service || f.other} — ${v.company || v.name}`;
+    const body = [`${f.name}: ${v.name}`, `${f.company}: ${v.company}`, `${f.email}: ${v.email}`, `${f.service}: ${v.service}`, '', v.message].join('\n');
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   return (
     <>
-      <div className="ct">
-        <section id="contact" className="ct-info">
-          <div>
-            <div className="eyebrow ct-eyebrow">{t.nav[3]}</div>
-            <h1 className="head">{t.contactTitle}</h1>
-            <p className="ct-sub">{t.contactSub}</p>
-          </div>
-          <ul className="ct-list">
-            {info.map(ci => (
-              <li key={ci.k}>
-                <span className="ct-ico"><Icon d={ci.icon} size={22} style={{ color: 'var(--acc,#C8FF3A)' }} /></span>
-                <div style={{ minWidth: 0 }}><div className="ct-k">{ci.k}</div><div className="head ct-v"><span dir={ci.dir}>{ci.v}</span></div></div>
-              </li>
-            ))}
-          </ul>
-          <div style={{ marginTop: 'auto' }}>
-            <div className="ct-k" style={{ marginBottom: 14 }}>{t.nextTitle}</div>
-            <ol className="ct-next">{t.next.map((x, i) => <li key={i}><span>{i + 1}</span><span>{x}</span></li>)}</ol>
-          </div>
-        </section>
-
-        <div className="ct-form-side"><div className="ct-form-wrap">
-          {!sent ? (
-            <form onSubmit={submit} className="ct-form">
-              <h2 className="head">{t.fFormTitle}</h2>
-              <div className="ct-row">
-                <div className="field"><label htmlFor="f-name">{t.fName}</label><input id="f-name" name="name" required autoComplete="name" /></div>
-                <div className="field"><label htmlFor="f-email">{t.fEmail}</label><input id="f-email" name="email" type="email" required autoComplete="email" className="ltr" /></div>
-              </div>
-              <div className="field"><label htmlFor="f-service">{t.fService}</label>
-                <select id="f-service" name="service">{t.opts.map(o => <option key={o} value={o}>{o}</option>)}</select>
-              </div>
-              <div className="field"><label htmlFor="f-msg">{t.fMsg}</label><textarea id="f-msg" name="message" rows="6" required /></div>
-              <button type="submit" className="ct-submit">{t.fSend}<Send /></button>
-            </form>
-          ) : (
-            <div role="status" className="ct-done">
-              <span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#07090F" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-              <h2 className="head">{t.fThanks}</h2>
-              <button className="btn-outline" onClick={() => setSent(false)}>{t.fAgain}</button>
+      <PageHead t={t} title={c.title} lead={c.lead} />
+      <section className="section section-tight">
+        <div className="container contact-grid">
+          <form className="form" onSubmit={submit}>
+            <div className="form-row">
+              <Field label={f.name}><input required autoComplete="name" value={v.name} onChange={set('name')} /></Field>
+              <Field label={f.company} optional={f.optional}><input autoComplete="organization" value={v.company} onChange={set('company')} /></Field>
             </div>
-          )}
-        </div></div>
-      </div>
-
-      <div className="dark-band ct-map-band">
-        <div className="wrap ct-map-grid">
-          <div>
-            <div className="eyebrow">{t.mapEyebrow}</div>
-            <h2 className="head ct-map-title">{t.mapTitle}</h2>
-            <p className="ct-map-sub">{t.mapSub}</p>
-            <div className="ct-cities">
-              {CITIES.map(c => (
-                <div key={c.id} className={'ct-city' + (city === c.id ? ' on' : '')}>
-                  <button onClick={() => setCity(c.id)} aria-pressed={city === c.id}>
-                    <span className="ct-pin" />
-                    <span><span className="head ct-city-name">{c.name[lang]}</span><span className="ct-region">{t.mapRegion}</span></span>
-                  </button>
-                  <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.q + ', Morocco')} target="_blank" rel="noopener">
-                    {t.mapOpen}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                  </a>
-                </div>
-              ))}
-              <button className="btn-outline ct-both" onClick={() => setCity('all')}>{t.mapBoth}</button>
+            <Field label={f.email}><input required type="email" autoComplete="email" dir="ltr" value={v.email} onChange={set('email')} /></Field>
+            <fieldset className="field">
+              <legend>{f.service}</legend>
+              <div className="choices">
+                {[...t.services.map(s => s.name), f.other].map(name => (
+                  <label key={name} className="choice">
+                    <input type="radio" name="service" value={name} checked={v.service === name} onChange={set('service')} />
+                    <span>{name}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <Field label={f.message}><textarea required rows={6} placeholder={f.placeholder} value={v.message} onChange={set('message')} /></Field>
+            <div className="form-foot">
+              <button type="submit" className="btn btn-primary">{f.send}<Arrow /></button>
+              <p className="form-note">{c.note}</p>
             </div>
-          </div>
-          <div className="ct-map">
-            <iframe src={`/map.html?lang=${lang}&theme=${theme}#${city}`} title={t.mapTitle} loading="lazy" />
-          </div>
+          </form>
+
+          <aside className="contact-side">
+            <div>
+              <p className="label">{c.direct}</p>
+              <dl className="contact-list">
+                {EMAIL && <div><dt>{c.email}</dt><dd><a href={'mailto:' + EMAIL} dir="ltr">{EMAIL}</a></dd></div>}
+                {SITE && <div><dt>{c.website}</dt><dd><a href={'https://' + SITE} target="_blank" rel="noreferrer" dir="ltr">{SITE}</a></dd></div>}
+                {PHONE && <div><dt>Tel.</dt><dd><a href={'tel:' + PHONE.replace(/\s/g, '')} dir="ltr">{PHONE}</a></dd></div>}
+                {WHATSAPP && <div><dt>{c.whatsapp}</dt><dd><a href={'https://wa.me/' + WHATSAPP} target="_blank" rel="noreferrer">wa.me/{WHATSAPP}</a></dd></div>}
+                <div><dt>{c.location}</dt><dd>{t.ui.offices}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p className="label">{c.nextTitle}</p>
+              <ol className="next">{c.next.map((n, i) => <li key={i}><span className="mono step-num">{String(i + 1).padStart(2, '0')}</span>{n}</li>)}</ol>
+            </div>
+          </aside>
         </div>
-      </div>
+      </section>
     </>
+  );
+}
+
+function Field({ label, optional, children }) {
+  return (
+    <label className="field">
+      <span className="field-label">{label}{optional && <em> — {optional}</em>}</span>
+      {children}
+    </label>
   );
 }
