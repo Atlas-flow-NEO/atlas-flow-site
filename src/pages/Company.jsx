@@ -1,7 +1,8 @@
 import { useTitle } from '../App.jsx';
-import { BRAND, OFFICE_MAPS } from '../config.js';
-import { Arrow } from '../components/Icons.jsx';
-import { CtaBand, PageHead } from '../components/Blocks.jsx';
+import { Link } from '../lib/router.jsx';
+import { BRAND } from '../config.js';
+import { CtaBand } from '../components/Blocks.jsx';
+import { Cards, Chev, Offices, PageHero, Sec, WideImage } from '../components/Corp.jsx';
 
 // Page « Notre identité » : histoire, piliers, valeurs, engagements, promesse et implantations.
 export default function Company({ t }) {
@@ -9,69 +10,44 @@ export default function Company({ t }) {
   useTitle(t, t.nav.about);
   return (
     <>
-      <PageHead t={t} title={c.title} lead={c.lead} />
-      <section className="section section-tight">
-        <div className="container split">
-          <p className="label">{BRAND}</p>
-          <div className="prose">{c.story.map((p, i) => <p key={i}>{p}</p>)}</div>
-        </div>
-      </section>
+      <PageHero back={['/', t.ui.home]} title={c.title} lead={c.lead} />
+      <Sec eyebrow={BRAND} title={t.home.aboutTitle}>
+        <div className="c-prose">{c.story.map((p, i) => <p key={i}>{p}</p>)}</div>
+      </Sec>
+      <WideImage name="team" />
 
-      <section className="section section-alt">
+      <Sec tone="grey" eyebrow={BRAND} title={c.pillarsTitle}>
+        <Cards items={c.pillars} cols={4} />
+      </Sec>
+
+      <Sec eyebrow={BRAND} title={c.valuesTitle}>
+        <Cards items={c.values} cols={4} />
+      </Sec>
+
+      <Sec tone="grey" eyebrow={BRAND} title={c.engagementsTitle}>
+        <Cards items={c.engagements} cols={3} numbered={false} />
+      </Sec>
+
+      <section className="c-sec c-navy theme-dark">
         <div className="container">
-          <h2 className="display h-md">{c.pillarsTitle}</h2>
-          <Cards items={c.pillars} n={4} />
+          <p className="c-eyebrow">{c.promiseLabel}</p>
+          <blockquote className="c-quote">{c.promise}</blockquote>
+          <span className="c-bar" aria-hidden="true" />
         </div>
       </section>
 
-      <section className="section section-tight">
+      <section className="c-sec c-navy c-navy-2 theme-dark">
         <div className="container">
-          <h2 className="display h-md">{c.valuesTitle}</h2>
-          <Cards items={c.values} n={4} />
-        </div>
-      </section>
-
-      <section className="section section-tight">
-        <div className="container split">
-          <h2 className="label">{c.engagementsTitle}</h2>
-          <dl className="rows">
-            {c.engagements.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section className="section theme-dark promise">
-        <div className="container split">
-          <p className="label">{c.promiseLabel}</p>
-          <p className="display promise-text">{c.promise}</p>
-        </div>
-      </section>
-
-      <section className="section section-tight">
-        <div className="container split">
-          <h2 className="label">{c.officesTitle}</h2>
-          <ul className="offices">
-            {c.offices.map(([city, country], i) => (
-              <li key={city}>
-                <span className="display office-city">{city}</span>
-                <span className="office-country">{country}</span>
-                <a className="link-arrow" href={OFFICE_MAPS[i]} target="_blank" rel="noreferrer">{c.mapLink}<Arrow /></a>
-              </li>
-            ))}
-          </ul>
+          <div className="c-head">
+            <p className="c-eyebrow">{BRAND}</p>
+            <h2 className="c-title">{c.officesTitle}</h2>
+            <span className="c-bar" aria-hidden="true" />
+          </div>
+          <Offices t={t} />
+          <Link to="/contact" className="btn btn-primary btn-block">{t.ui.contactUs}<Chev /></Link>
         </div>
       </section>
       <CtaBand t={t} />
     </>
-  );
-}
-
-function Cards({ items, n }) {
-  return (
-    <div className={'principles n' + n}>
-      {items.map(([title, text], i) => (
-        <div key={title}><span className="mono step-num">{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></div>
-      ))}
-    </div>
   );
 }

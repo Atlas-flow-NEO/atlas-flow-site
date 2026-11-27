@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTitle } from '../App.jsx';
 import { EMAIL, PHONE, SITE, WHATSAPP } from '../config.js';
 import { Arrow } from '../components/Icons.jsx';
-import { PageHead } from '../components/Blocks.jsx';
+import { PageHero } from '../components/Corp.jsx';
 
 // Sans serveur, le formulaire prépare un e-mail dans la messagerie du visiteur.
 // Pour un envoi direct, brancher `submit` sur un service (Formspree, n8n, API).
@@ -21,8 +21,8 @@ export default function Contact({ t }) {
 
   return (
     <>
-      <PageHead t={t} title={c.title} lead={c.lead} />
-      <section className="section section-tight">
+      <PageHero back={['/', t.ui.home]} title={c.title} lead={c.lead} />
+      <section className="c-sec c-grey">
         <div className="container contact-grid">
           <form className="form" onSubmit={submit}>
             <div className="form-row">

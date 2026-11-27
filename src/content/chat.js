@@ -1,0 +1,36 @@
+// Textes du widget d'assistant (les réponses elles-mêmes viennent de l'API /api/chat).
+export default {
+  fr: {
+    fab: 'Une question ?', open: 'Discuter avec notre assistant', close: 'Fermer l’assistant', title: 'Assistant Atlas NéoDig', status: 'Répond en quelques secondes',
+    greeting: 'Bonjour ! Je réponds à vos questions sur nos six pôles (IA, data, web, Odoo, cloud, marketing) et je peux transmettre votre demande de devis à l’équipe.',
+    faq: 'Questions fréquentes',
+    suggestions: ['Quels services proposez-vous ?', 'Un chatbot WhatsApp pour mon entreprise', 'Je veux un devis'],
+    placeholder: 'Écrivez votre message…', send: 'Envoyer', typing: 'L’assistant écrit…',
+    error: 'Le service ne répond pas pour le moment. Écrivez-nous à atlasneodig@gmail.com.',
+    tooMany: 'Vous envoyez beaucoup de messages : patientez une minute avant de réessayer.',
+    privacy: 'Assistant IA : vos coordonnées servent uniquement à vous recontacter (loi 09-08).',
+    reset: 'Nouvelle conversation',
+  },
+  en: {
+    fab: 'Any questions?', open: 'Chat with our assistant', close: 'Close the assistant', title: 'Atlas NéoDig assistant', status: 'Replies in a few seconds',
+    greeting: 'Hello! I can answer your questions about our six practices (AI, data, web, Odoo, cloud, marketing) and pass your quote request to the team.',
+    faq: 'Common questions',
+    suggestions: ['What services do you offer?', 'A WhatsApp chatbot for my business', 'I would like a quote'],
+    placeholder: 'Type your message…', send: 'Send', typing: 'The assistant is typing…',
+    error: 'The service is not responding right now. Email us at atlasneodig@gmail.com.',
+    tooMany: 'You are sending many messages: please wait a minute and try again.',
+    privacy: 'AI assistant: your contact details are only used to get back to you.',
+    reset: 'New conversation',
+  },
+  ar: {
+    fab: 'عندك سؤال؟', open: 'تحدّث مع مساعدنا', close: 'إغلاق المساعد', title: 'مساعد Atlas NéoDig', status: 'يردّ في ثوانٍ',
+    greeting: 'مرحباً! أجيب عن أسئلتك حول أقطابنا الستة (الذكاء الاصطناعي، البيانات، الويب، Odoo، السحابة، التسويق) ويمكنني تحويل طلب عرض السعر إلى الفريق.',
+    faq: 'أسئلة شائعة',
+    suggestions: ['ما هي الخدمات التي تقدّمونها؟', 'روبوت واتساب لشركتي', 'أريد عرض سعر'],
+    placeholder: 'اكتب رسالتك…', send: 'إرسال', typing: 'المساعد يكتب…',
+    error: 'الخدمة لا تستجيب حالياً. راسلنا على atlasneodig@gmail.com.',
+    tooMany: 'أرسلت رسائل كثيرة: انتظر دقيقة ثم أعد المحاولة.',
+    privacy: 'مساعد ذكاء اصطناعي: تُستعمل معلوماتك فقط للتواصل معك (القانون 09-08).',
+    reset: 'محادثة جديدة',
+  },
+};

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Animations du site (src/lib/motion.jsx). Tout est sous .motion-on, posée sur
+   <html> seulement si le visiteur n'a pas demandé moins d'animations.
+   ========================================================================== */
+
+/* Barre de progression lime, en haut de l'écran */
+.mo-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 3px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+:root[dir="rtl"] .mo-progress { transform-origin: 100% 50% }
+
+/* Bandes photo : parallaxe (--py, piloté au défilement) + zoom au survol, sans se gêner */
+.motion-on .c-band .c-cover { transform: translate3d(0, var(--py, 0%), 0) scale(1.14) }
+.motion-on .c-bands .c-band:hover .c-cover { transform: translate3d(0, var(--py, 0%), 0) scale(1.2) }
+
+/* Grandes photos : la parallaxe reste dans son cadre */
+.motion-on .c-wide { overflow: hidden }
+
+/* Boutons : léger soulèvement au survol */
+.motion-on .btn {
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+}
+.motion-on .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(7,9,15, .55) }
+.motion-on .btn:active { transform: translateY(0); box-shadow: none }
+
+/* Cartes : elles se soulèvent au survol */
+.motion-on .c-step,
+.motion-on .c-card,
+.motion-on .c-tiles li {
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease;
+}
+.motion-on .c-step:hover,
+.motion-on .c-card:hover,
+.motion-on .c-tiles li:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -26px rgba(7,9,15, .4) }
+
+/* Chiffres clés : l'icône lime bouge un peu au survol */
+.motion-on .c-figure-ico svg { transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+.motion-on .c-figure:hover .c-figure-ico svg { transform: rotate(-10deg) scale(1.12) }
+
+/* Cartes des carrousels : le titre glisse avec la flèche */
+.motion-on .c-story-title { transition: color .2s ease }
+.motion-on .c-story:hover .c-story-title { color: var(--accent) }
+
+/* Bouton « descendre » du héros : une onde lime l'entoure */
+.motion-on .c-down { animation: mo-pulse 2.4s cubic-bezier(.2, .7, .2, 1) infinite }
+@keyframes mo-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 255, 58, .55) }
+  80%, 100% { box-shadow: 0 0 0 16px rgba(200, 255, 58, 0) }
+}
+
+/* En-têtes des pages intérieures : les points dérivent lentement
+   (propriété translate, indépendante du transform piloté par GSAP) */
+.motion-on .ih-wave { animation: mo-drift 16s ease-in-out infinite alternate }
+@keyframes mo-drift {
+  from { translate: -2.5% 0 }
+  to { translate: 2.5% 1% }
+}

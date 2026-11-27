@@ -1,166 +1,126 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../lib/router.jsx';
 import { LANGS } from '../content';
-import { EMAIL } from '../config.js';
-import { Arrow, Chevron, Logo, Plus, ServiceIcon } from './Icons.jsx';
+import { Logo } from './Icons.jsx';
 
-// En-tête : barre utilitaire, navigation principale avec méga-menu, tiroir mobile.
+// En-tête de type « grand groupe » : barre fine (Menu + logo à gauche, langue + devis à droite)
+// et panneau latéral avec rubriques, sous-rubriques et recherche dans le site.
 export default function Header({ t, lang, setLang, path }) {
-  const [open, setOpen] = useState(null);       // 'services' | 'company' | null
-  const [drawer, setDrawer] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const timer = useRef();
-  const root = useRef();
+  const [open, setOpen] = useState(false);
+  const [level, setLevel] = useState(null);   // clé de la rubrique ouverte dans le panneau
+  const [q, setQ] = useState('');
+  const [solid, setSolid] = useState(false);
+  const panel = useRef();
+  const menuBtn = useRef();
 
-  useEffect(() => { setOpen(null); setDrawer(false); }, [path, lang]);
-
+  const close = () => { setOpen(false); setLevel(null); setQ(''); };
+  useEffect(close, [path, lang]);
   useEffect(() => {
-    const onScroll = () => setScrolled(scrollY > 8);
-    const onKey = e => { if (e.key === 'Escape') { setOpen(null); setDrawer(false); } };
-    const onDown = e => { if (root.current && !root.current.contains(e.target)) setOpen(null); };
+    const onScroll = () => setSolid(scrollY > 40);
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('keydown', onKey);
-    addEventListener('pointerdown', onDown);
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onKey); removeEventListener('pointerdown', onDown); };
+    return () => removeEventListener('scroll', onScroll);
   }, []);
+  useEffect(() => {
+    document.body.classList.toggle('no-scroll', open);
+    if (open) panel.current?.querySelector('button, a')?.focus();
+  }, [open]);
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape' && open) { close(); menuBtn.current?.focus(); } };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [open]);
 
-  useEffect(() => { document.body.classList.toggle('no-scroll', drawer); }, [drawer]);
-
-  // Survol à la souris avec un léger délai pour ne pas fermer en traversant l'espace vide.
-  const hover = id => ({
-    onPointerEnter: e => { if (e.pointerType !== 'mouse') return; clearTimeout(timer.current); setOpen(id); },
-    onPointerLeave: e => { if (e.pointerType !== 'mouse') return; timer.current = setTimeout(() => setOpen(o => (o === id ? null : o)), 160); },
-  });
-
-  const section = path.split('/')[1] || '';
-  const active = id => section === id || (id === 'company' && section === 'company');
-
-  const companyLinks = [
-    ['/company', t.nav.about],
-    ['/approach', t.nav.approach],
-    ['/contact', t.nav.contact],
+  const groups = [
+    { key: 'services', label: t.nav.services, all: ['/services', t.ui.allServices], links: t.services.map(s => ['/services/' + s.slug, s.name]) },
+    { key: 'work', label: t.nav.work, all: ['/work', t.ui.allWork], links: t.work.cases.map(c => ['/work/' + c.slug, c.name]) },
+    { key: 'company', label: t.nav.company, links: [['/company', t.nav.about], ['/approach', t.nav.approach], ['/contact', t.nav.contact]] },
   ];
+  const current = groups.find(g => g.key === level);
+
+  // Index de recherche : toutes les pages du site, avec leurs textes principaux.
+  const index = useMemo(() => [
+    ...t.services.map(s => ({ to: '/services/' + s.slug, title: s.name, text: [s.short, s.lead, ...s.offer.flat(), ...s.cases, ...(s.local || [])].join(' ') })),
+    ...t.work.cases.map(c => ({ to: '/work/' + c.slug, title: c.name, text: [c.summary, c.sector, c.challenge, ...c.solution].join(' ') })),
+    { to: '/approach', title: t.approach.title, text: t.approach.lead + ' ' + t.approach.steps.map(s => s.name + ' ' + s.text).join(' ') },
+    { to: '/company', title: t.company.title, text: t.company.story.join(' ') + ' ' + t.company.offices.map(o => o[0]).join(' ') },
+    { to: '/contact', title: t.contact.title, text: t.contact.lead },
+  ], [t]);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const results = q.trim().length < 2 ? null
+    : index.filter(p => norm(p.title + ' ' + p.text).includes(norm(q.trim()))).slice(0, 8);
 
   return (
-    <header ref={root} className={'hdr theme-dark' + (scrolled ? ' is-scrolled' : '') + (open ? ' is-open' : '')}>
-      <div className="hdr-util">
-        <div className="container hdr-util-in">
-          <span>{t.ui.offices}</span>
-          <div className="hdr-util-end">
-            {EMAIL && <a href={'mailto:' + EMAIL} dir="ltr">{EMAIL}</a>}
-            <LangSwitch lang={lang} setLang={setLang} label={t.ui.language} />
-          </div>
-        </div>
-      </div>
-
-      <div className="container hdr-bar">
-        <Link to="/" className="hdr-logo" aria-label="Atlas NéoDig"><Logo /></Link>
-
-        <nav className="hdr-nav" aria-label="Principal">
-          <ul>
-            <li {...hover('services')}>
-              <button type="button" className={'hdr-link' + (active('services') ? ' is-active' : '')} aria-expanded={open === 'services'} aria-controls="mega-services" onClick={() => setOpen(open === 'services' ? null : 'services')}>
-                {t.nav.services}<Chevron />
-              </button>
-            </li>
-            <li><Link to="/work" className={'hdr-link' + (active('work') ? ' is-active' : '')} aria-current={section === 'work' ? 'page' : undefined}>{t.nav.work}</Link></li>
-            <li><Link to="/approach" className={'hdr-link' + (active('approach') ? ' is-active' : '')} aria-current={section === 'approach' ? 'page' : undefined}>{t.nav.approach}</Link></li>
-            <li {...hover('company')}>
-              <button type="button" className={'hdr-link' + (active('company') ? ' is-active' : '')} aria-expanded={open === 'company'} aria-controls="mega-company" onClick={() => setOpen(open === 'company' ? null : 'company')}>
-                {t.nav.company}<Chevron />
-              </button>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="hdr-actions">
-          <Link to="/contact" className="hdr-link hdr-contact">{t.nav.contact}</Link>
-          <Link to="/contact" className="btn btn-primary hdr-cta">{t.ui.start}</Link>
-          <button type="button" className="hdr-burger" aria-expanded={drawer} aria-controls="drawer" onClick={() => setDrawer(!drawer)}>
-            <span className="sr">{drawer ? t.ui.close : t.ui.menu}</span>
-            <span className="burger-lines" aria-hidden="true"><i /><i /></span>
+    <header className={'hdr2' + (solid || open ? ' is-solid' : '')}>
+      <div className="hdr2-bar theme-dark">
+        <div className="container hdr2-in">
+          <button ref={menuBtn} type="button" className="hdr2-menu" aria-expanded={open} aria-controls="site-panel" onClick={() => setOpen(true)}>
+            <span className="hdr2-burger" aria-hidden="true"><i /><i /><i /></span>
+            <span>{t.ui.menu}</span>
           </button>
-        </div>
-      </div>
-
-      {/* Méga-menu : expertises */}
-      <div id="mega-services" className={'mega' + (open === 'services' ? ' is-visible' : '')} {...hover('services')} hidden={open !== 'services'}>
-        <div className="container mega-in">
-          <div className="mega-intro">
-            <p className="label">{t.nav.services}</p>
-            <p className="mega-lead">{t.mega.servicesLead}</p>
-            <Link to="/services" className="link-arrow">{t.ui.allServices}<Arrow /></Link>
-          </div>
-          <ul className="mega-services">
-            {t.services.map(s => (
-              <li key={s.slug}>
-                <Link to={'/services/' + s.slug} className="mega-item">
-                  <span className="mega-ico"><ServiceIcon slug={s.slug} size={24} /></span>
-                  <span className="mega-name">{s.name}</span>
-                  <span className="mega-desc">{s.short}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <aside className="mega-feature">
-            <p className="label">{t.mega.featureLabel}</p>
-            <p className="mega-feature-title">{t.mega.featureTitle}</p>
-            <p className="mega-feature-text">{t.mega.featureText}</p>
-            <Link to="/contact" className="link-arrow">{t.cta.btn}<Arrow /></Link>
-          </aside>
-        </div>
-      </div>
-
-      {/* Méga-menu : entreprise */}
-      <div id="mega-company" className={'mega' + (open === 'company' ? ' is-visible' : '')} {...hover('company')} hidden={open !== 'company'}>
-        <div className="container mega-in mega-in-company">
-          <div className="mega-intro">
-            <p className="label">{t.nav.company}</p>
-            <p className="mega-lead">{t.mega.companyLead}</p>
-          </div>
-          <ul className="mega-links">
-            {companyLinks.map(([to, label]) => (
-              <li key={to}><Link to={to} className="mega-link">{label}<Arrow /></Link></li>
-            ))}
-          </ul>
-          <aside className="mega-feature">
-            <p className="label">{t.company.officesTitle}</p>
-            {t.company.offices.map(([city, country]) => <p key={city} className="mega-office"><strong>{city}</strong> <span>{country}</span></p>)}
-          </aside>
-        </div>
-      </div>
-
-      {/* Tiroir mobile */}
-      <div id="drawer" className={'drawer' + (drawer ? ' is-visible' : '')} hidden={!drawer}>
-        <nav className="container drawer-in" aria-label="Mobile">
-          <Accordion label={t.nav.services}>
-            <Link to="/services">{t.ui.allServices}</Link>
-            {t.services.map(s => <Link key={s.slug} to={'/services/' + s.slug}>{s.name}</Link>)}
-          </Accordion>
-          <Link to="/work" className="drawer-top">{t.nav.work}</Link>
-          <Link to="/approach" className="drawer-top">{t.nav.approach}</Link>
-          <Accordion label={t.nav.company}>
-            {companyLinks.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-          </Accordion>
-          <Link to="/contact" className="drawer-top">{t.nav.contact}</Link>
-          <div className="drawer-foot">
-            <Link to="/contact" className="btn btn-primary btn-block">{t.ui.start}<Arrow /></Link>
+          <Link to="/" className="hdr2-logo" aria-label="Atlas NéoDig"><Logo /></Link>
+          <div className="hdr2-end">
             <LangSwitch lang={lang} setLang={setLang} label={t.ui.language} />
+            <Link to="/contact" className="btn btn-primary hdr2-cta">{t.ui.quote}</Link>
           </div>
-        </nav>
+        </div>
+      </div>
+
+      <div className={'panel-veil' + (open ? ' is-on' : '')} onClick={close} aria-hidden="true" />
+      <div id="site-panel" ref={panel} className={'panel' + (open ? ' is-on' : '')} role="dialog" aria-modal="true" aria-label={t.ui.menu} hidden={!open}>
+        <div className="panel-top theme-dark">
+          <button type="button" className="panel-close" onClick={() => { close(); menuBtn.current?.focus(); }}>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            <span className="sr">{t.ui.close}</span>
+          </button>
+          <Link to="/" className="hdr2-logo" aria-label="Atlas NéoDig"><Logo /></Link>
+        </div>
+
+        <div className="panel-body">
+          {results ? (
+            <ul className="panel-list">
+              {results.length === 0 && <li className="panel-empty">{t.ui.noResults}</li>}
+              {results.map(r => <li key={r.to}><Link to={r.to} className="panel-item">{r.title}<Chev /></Link></li>)}
+            </ul>
+          ) : current ? (
+            <>
+              <button type="button" className="panel-back" onClick={() => setLevel(null)}><Chev back />{t.ui.back}</button>
+              <p className="panel-heading">{current.label}</p>
+              <ul className="panel-list">
+                {current.all && <li><Link to={current.all[0]} className="panel-item panel-item-all">{current.all[1]}<Chev /></Link></li>}
+                {current.links.map(([to, label]) => <li key={to}><Link to={to} className="panel-item">{label}<Chev /></Link></li>)}
+              </ul>
+            </>
+          ) : (
+            <>
+              <ul className="panel-list">
+                {groups.map(g => (
+                  <li key={g.key}><button type="button" className="panel-item" onClick={() => setLevel(g.key)}>{g.label}<Chev /></button></li>
+                ))}
+              </ul>
+              <ul className="panel-list panel-secondary">
+                <li><Link to="/approach" className="panel-item">{t.nav.approach}</Link></li>
+                <li><Link to="/contact" className="panel-item">{t.nav.contact}</Link></li>
+              </ul>
+            </>
+          )}
+        </div>
+
+        <form className="panel-search" role="search" onSubmit={e => e.preventDefault()}>
+          <label className="sr" htmlFor="site-search">{t.ui.search}</label>
+          <input id="site-search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={t.ui.searchPlaceholder} autoComplete="off" />
+          <button type="submit">{t.ui.search}</button>
+        </form>
       </div>
     </header>
   );
 }
 
-function Accordion({ label, children }) {
-  const [on, setOn] = useState(false);
+function Chev({ back }) {
   return (
-    <div className={'acc' + (on ? ' is-on' : '')}>
-      <button type="button" className="drawer-top acc-btn" aria-expanded={on} onClick={() => setOn(!on)}>{label}<Plus /></button>
-      <div className="acc-panel" hidden={!on}>{children}</div>
-    </div>
+    <svg className={'chev' + (back ? ' chev-back' : '')} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

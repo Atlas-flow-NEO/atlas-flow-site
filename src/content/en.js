@@ -4,6 +4,8 @@ export default {
     description: 'AI, automation, data, web platforms, Odoo ERP, cloud and security: designed, secured and deployed on our own servers, in Morocco.',
   },
   ui: {
+    pause: 'Pause', play: 'Play',
+    back: 'Back', search: 'Search', searchPlaceholder: 'What are you looking for?', noResults: 'No results', prevSlide: 'Previous', nextSlide: 'Next', stayInTouch: 'Let’s stay in touch', contactUs: 'Contact us', discover: 'Discover', quote: 'Request a quote',
     skip: 'Skip to content', menu: 'Menu', close: 'Close', start: 'Start a project', learn: 'Learn more',
     allServices: 'All our practices', viewCase: 'Read the case', allWork: 'All work', home: 'Home',
     language: 'Language', offices: 'Dar Bouazza · El Jadida · Settat · Marrakech · Agadir', next: 'Next project', related: 'Related practice',
@@ -19,6 +21,9 @@ export default {
   },
 
   home: {
+    officesTitle: 'Five offices across Morocco, close to you',
+    testimonialsTitle: 'They trust us', testimonials: [],
+    news: { to: '/services/ai-agents', label: 'New', title: 'An AI assistant that answers your customers 24/7, in French, Arabic and Darija.' },
     eyebrow: 'AI · Data · Dev · Cloud · Security',
     h1: 'Your digital', h1Accent: 'partner.',
     lead: 'Artificial intelligence, automation, data, complex web platforms and Odoo ERP: designed, secured and deployed on our own servers by specialised teams, in Morocco.',
@@ -102,7 +107,7 @@ export default {
     {
       slug: 'odoo', tag: 'ERP', name: 'Odoo ERP',
       short: 'Implementation, custom modules, migration, training and support for your ERP.',
-      lead: 'One platform to run your entire business. Our Odoo team supports you from audit to go-live, then day to day.',
+      lead: 'One platform to run your entire business. Our Odoo team supports you from audit to go-live, then day to day, with accounting, VAT and payroll set up to Moroccan standards.',
       offer: [
         ['Audit and scoping', 'Analysis of your processes and a tailored roadmap.'],
         ['Implementation', 'Installation, setup and configuration according to your business rules.'],
@@ -115,6 +120,8 @@ export default {
       ],
       casesTitle: 'The modules we deploy',
       cases: ['Sales and CRM', 'Purchasing and inventory', 'Accounting and invoicing', 'Human resources', 'E-commerce and website', 'Manufacturing', 'Projects and timesheets', 'Point of sale'],
+      localTitle: 'Odoo adapted to Morocco',
+      local: ['Moroccan chart of accounts (CGNC) and Moroccan VAT rates', 'Invoices and quotes with the legal mentions: ICE, IF, RC, patente', 'VAT returns prepared from Odoo', 'Payroll adapted to CNSS, AMO and income tax (IR)', 'Moroccan dirham (MAD) and multi-currency for import-export', 'Interface and documents in French and Arabic'],
     },
     {
       slug: 'cloud', tag: 'CLOUD', name: 'Cloud & security',
@@ -166,7 +173,7 @@ export default {
 
   work: {
     title: 'Work', lead: 'A selection of delivered projects. Client names stay confidential at their request.',
-    labels: { sector: 'Sector', service: 'Practice', challenge: 'The need', solution: 'What we built', stack: 'Technologies' },
+    labels: { sector: 'Sector', service: 'Practice', challenge: 'The need', solution: 'What we built', stack: 'Technologies', results: 'Before / after', before: 'Before', after: 'After' },
     cases: [
       {
         slug: 'delivery-tracking', kind: 'delivery', sector: 'E-commerce · Cash on delivery', service: 'web',
@@ -175,6 +182,7 @@ export default {
         challenge: 'Orders were tracked parcel by parcel in spreadsheets. Labels were prepared by hand and cash-on-delivery returns were hard to reconcile.',
         solution: ['Status of every delivery in a single interface', 'One-click shipping label printing', 'Cash-on-delivery collection and returns management', 'Searchable history by order and customer'],
         stack: ['React', 'Node.js', 'PostgreSQL'],
+        results: [['Parcels tracked one by one in spreadsheets', 'Every delivery visible in a single interface'], ['Labels prepared by hand', 'Labels printed in one click'], ['Cash-on-delivery payments hard to reconcile', 'Payments and returns tracked per order']],
       },
       {
         slug: 'training-platform', kind: 'training', sector: 'Training · Healthcare', service: 'web',
@@ -183,6 +191,7 @@ export default {
         challenge: 'Paper files, documents spread across several people and no simple way to follow student progress.',
         solution: ['Digital record for every student', 'Centralised, organised documents', 'Progress tracking per programme', 'Role-based access for administration and trainers'],
         stack: ['React', 'Node.js', 'PostgreSQL'],
+        results: [['Paper files', 'A digital file for every student'], ['Documents scattered across several people', 'Documents centralised and organised'], ['Progress hard to follow', 'Progress visible per programme']],
       },
       {
         slug: 'document-processing', kind: 'documents', sector: 'AI · Multi-agent', service: 'ai-agents',
@@ -191,6 +200,7 @@ export default {
         challenge: 'High volumes of documents handled by hand: reading, sorting by type, then copying information into internal tools.',
         solution: ['Automatic reading of incoming documents', 'Sorting by document type', 'Key fields extracted into a structured format', 'Human review on uncertain cases'],
         stack: ['LangGraph', 'CrewAI', 'Python', 'OCR'],
+        results: [['Documents read and sorted by hand', 'Automatic reading and classification'], ['Information retyped into internal tools', 'Key fields extracted into a structured format'], ['No systematic checks', 'Human review focused on uncertain cases']],
       },
     ],
   },
@@ -265,5 +275,6 @@ export default {
     tagline: 'Your digital partner. AI, data, web, Odoo, cloud, security and marketing, in Morocco.',
     cols: { services: 'Our practices', company: 'Company', contact: 'Contact' },
     rights: 'All rights reserved.',
+    stayText: 'A project or a question? Write to us and an expert will reply.', backTop: 'Back to top', follow: 'Write to us',
   },
 };

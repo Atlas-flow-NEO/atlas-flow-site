@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Film « le noyau » en fond de la page d'accueil (FilmZone.jsx).
+   La scène est collée sous l'en-tête, derrière les sections, sur toute la zone
+   (de la fin du héros à l'appel à l'action ; le pied de page n'a pas de film).
+   - Sections claires : fond transparent, on voit le film.
+   - Sections bleu nuit : voile bleu nuit translucide, le film se devine dessous.
+   - Un voile gris clair côté texte garde la lecture nette ; le cube est de l'autre côté.
+   ========================================================================== */
+
+.c-zone {
+  --film-bg: rgb(232, 233, 227);  /* couleur du studio de la vidéo, ajustée par FilmZone.jsx */
+  position: relative;
+  display: grid;
+  background: var(--film-bg);
+}
+.c-zone > .c-zone-stage,
+.c-zone > .c-zone-content { grid-area: 1 / 1 }
+
+.c-zone-stage {
+  position: sticky;
+  top: 64px;                      /* hauteur de l'en-tête fixe */
+  align-self: start;
+  height: calc(100vh - 64px);
+  height: calc(100svh - 64px);
+  overflow: hidden;
+}
+.c-zone-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Voile gris clair (couleur du site) côté texte, qui s'efface vers le cube */
+.c-zone-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(239, 239, 234, .9) 0%,
+    rgba(239, 239, 234, .72) 34%,
+    rgba(239, 239, 234, 0) 60%);
+}
+:root[dir="rtl"] .c-zone-veil {
+  background: linear-gradient(270deg,
+    rgba(239, 239, 234, .9) 0%,
+    rgba(239, 239, 234, .72) 34%,
+    rgba(239, 239, 234, 0) 60%);
+}
+
+.c-zone-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+/* Les sections au-dessus du film */
+.c-zone .c-grey { background: transparent }
+.c-zone .theme-dark { background: rgba(7, 9, 15, .86) }
+.c-zone .c-intro { max-width: 56ch }
+
+/* Ordinateur : titres, textes, listes et fil d'étapes tiennent dans la colonne de texte
+   (même largeur que TEXT_COL dans FilmZone.jsx) ; le cube occupe le reste de l'écran. */
+@media (min-width: 1000px) {
+  .c-zone .c-head,
+  .c-zone .c-svc,
+  .c-zone .c-cases,
+  .c-zone .c-flow-wrap { max-width: min(720px, 50vw) }
+  .c-zone .c-intro { max-width: min(56ch, 50vw) }
+}
+
+/* Tablette et téléphone : le texte occupe toute la largeur, le voile couvre tout l'écran */
+@media (max-width: 999px) {
+  .c-zone-veil,
+  :root[dir="rtl"] .c-zone-veil { background: rgba(239, 239, 234, .62) }
+  .c-zone .c-intro { max-width: none }
+}

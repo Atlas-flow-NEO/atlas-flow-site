@@ -1,10 +1,12 @@
 import { Link } from '../lib/router.jsx';
 import { Arrow, Check, ServiceIcon } from './Icons.jsx';
+import { Photo } from '../lib/photos.jsx';
 
 // En-tête des pages intérieures : fil d'Ariane, titre, chapeau.
-export function PageHead({ t, crumbs = [], title, lead, children }) {
+export function PageHead({ t, crumbs = [], title, lead, children, image }) {
   return (
-    <section className="phead">
+    <section className={'phead' + (image ? ' phead-photo theme-dark' : '')}>
+      {image && <><Photo name={image} eager className="phead-img" /><div className="photo-shade" /></>}
       <div className="container">
         <nav aria-label="Breadcrumb" className="crumbs">
           <ol>
@@ -50,6 +52,7 @@ export function CtaBand({ t }) {
 export function ServiceCard({ s, t }) {
   return (
     <Link to={'/services/' + s.slug} className="svc">
+      <div className="svc-img"><Photo name={s.slug} ratio={0.66} sizes="(max-width: 900px) 100vw, 33vw" /></div>
       <span className="svc-ico"><ServiceIcon slug={s.slug} /></span>
       <h3 className="svc-name">{s.name}</h3>
       <p className="svc-short">{s.short}</p>

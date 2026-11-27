@@ -6,6 +6,8 @@ export default {
     description: 'IA, automatisation, data, plateformes web, ERP Odoo, cloud et sécurité : conçus, sécurisés et déployés sur nos propres serveurs, au Maroc.',
   },
   ui: {
+    pause: 'Pause', play: 'Lecture',
+    back: 'Retour', search: 'Rechercher', searchPlaceholder: 'Que recherchez-vous ?', noResults: 'Aucun résultat', prevSlide: 'Précédent', nextSlide: 'Suivant', stayInTouch: 'Restons en contact', contactUs: 'Nous contacter', discover: 'Découvrir', quote: 'Demander un devis',
     skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer', start: 'Démarrer un projet', learn: 'En savoir plus',
     allServices: 'Tous nos pôles', viewCase: 'Lire le cas', allWork: 'Toutes les réalisations', home: 'Accueil',
     language: 'Langue', offices: 'Dar Bouazza · El Jadida · Settat · Marrakech · Agadir', next: 'Projet suivant', related: 'Pôle lié',
@@ -21,6 +23,9 @@ export default {
   },
 
   home: {
+    officesTitle: 'Cinq bureaux au Maroc, au plus près de vous',
+    testimonialsTitle: 'Ils nous font confiance', testimonials: [],
+    news: { to: '/services/ai-agents', label: 'Nouveau', title: 'Un assistant IA qui répond à vos clients 24 h/24, en français, en arabe et en darija.' },
     eyebrow: 'IA · Data · Dev · Cloud · Sécurité',
     h1: 'Votre partenaire', h1Accent: 'digital.',
     lead: 'Intelligence artificielle, automatisation, data, plateformes web complexes et ERP Odoo : conçus, sécurisés et déployés sur nos propres serveurs par des équipes spécialisées, au Maroc.',
@@ -104,7 +109,7 @@ export default {
     {
       slug: 'odoo', tag: 'ERP', name: 'ERP Odoo',
       short: 'Implémentation, modules spécifiques, migration, formation et support de votre ERP.',
-      lead: 'Une plateforme unique pour piloter toute votre activité. Notre équipe Odoo vous accompagne de l’audit à la mise en production, puis au quotidien.',
+      lead: 'Une plateforme unique pour piloter toute votre activité. Notre équipe Odoo vous accompagne de l’audit à la mise en production, puis au quotidien, avec une comptabilité, une TVA et une paie aux normes marocaines.',
       offer: [
         ['Audit et cadrage', 'Analyse de vos processus et feuille de route adaptée.'],
         ['Implémentation', 'Installation, paramétrage et configuration selon vos règles de gestion.'],
@@ -117,6 +122,8 @@ export default {
       ],
       casesTitle: 'Les modules que nous déployons',
       cases: ['Ventes et CRM', 'Achats et stocks', 'Comptabilité et facturation', 'Ressources humaines', 'E-commerce et site web', 'Production', 'Projets et temps', 'Point de vente'],
+      localTitle: 'Odoo adapté au Maroc',
+      local: ['Plan comptable marocain (CGNC) et taux de TVA marocains', 'Factures et devis avec les mentions légales : ICE, IF, RC, patente', 'Déclarations de TVA préparées depuis Odoo', 'Paie adaptée : CNSS, AMO et IR', 'Dirham (MAD) et multi-devises pour l’import-export', 'Interface et documents en français et en arabe'],
     },
     {
       slug: 'cloud', tag: 'CLOUD', name: 'Cloud & sécurité',
@@ -168,7 +175,7 @@ export default {
 
   work: {
     title: 'Réalisations', lead: 'Une sélection de projets livrés. Les noms des clients restent confidentiels à leur demande.',
-    labels: { sector: 'Secteur', service: 'Pôle', challenge: 'Le besoin', solution: 'Ce que nous avons construit', stack: 'Technologies' },
+    labels: { sector: 'Secteur', service: 'Pôle', challenge: 'Le besoin', solution: 'Ce que nous avons construit', stack: 'Technologies', results: 'Avant / après', before: 'Avant', after: 'Après' },
     cases: [
       {
         slug: 'delivery-tracking', kind: 'delivery', sector: 'E-commerce · Paiement à la livraison', service: 'web',
@@ -177,6 +184,7 @@ export default {
         challenge: 'Les commandes étaient suivies dans des tableurs, colis par colis. Les étiquettes étaient préparées à la main et les retours de paiement à la livraison étaient difficiles à rapprocher.',
         solution: ['Suivi de l’état de chaque livraison dans une seule interface', 'Impression des étiquettes d’expédition en un clic', 'Gestion des encaissements à la livraison et des retours', 'Historique consultable par commande et par client'],
         stack: ['React', 'Node.js', 'PostgreSQL'],
+        results: [['Suivi colis par colis dans des tableurs', 'Chaque livraison visible dans une seule interface'], ['Étiquettes préparées à la main', 'Étiquettes imprimées en un clic'], ['Encaissements difficiles à rapprocher', 'Encaissements et retours suivis par commande']],
       },
       {
         slug: 'training-platform', kind: 'training', sector: 'Formation · Santé', service: 'web',
@@ -185,6 +193,7 @@ export default {
         challenge: 'Dossiers papier, documents éparpillés entre plusieurs personnes et aucun moyen simple de suivre la progression des étudiants.',
         solution: ['Dossier numérique pour chaque étudiant', 'Documents centralisés et classés', 'Suivi de la progression par formation', 'Accès selon le rôle : administration, formateurs'],
         stack: ['React', 'Node.js', 'PostgreSQL'],
+        results: [['Dossiers papier', 'Un dossier numérique par étudiant'], ['Documents éparpillés entre plusieurs personnes', 'Documents centralisés et classés'], ['Progression difficile à suivre', 'Progression visible par formation']],
       },
       {
         slug: 'document-processing', kind: 'documents', sector: 'IA · Multi-agents', service: 'ai-agents',
@@ -193,6 +202,7 @@ export default {
         challenge: 'Des volumes de documents saisis à la main : lecture, tri par type, puis recopie des informations dans les outils internes.',
         solution: ['Lecture automatique des documents reçus', 'Classement par type de document', 'Extraction des champs clés vers un format structuré', 'Contrôle humain sur les cas incertains'],
         stack: ['LangGraph', 'CrewAI', 'Python', 'OCR'],
+        results: [['Lecture et tri des documents à la main', 'Lecture et classement automatiques'], ['Informations recopiées dans les outils', 'Champs clés extraits dans un format structuré'], ['Aucun contrôle systématique', 'Contrôle humain ciblé sur les cas incertains']],
       },
     ],
   },
@@ -267,5 +277,6 @@ export default {
     tagline: 'Votre partenaire digital. IA, data, web, Odoo, cloud, sécurité et marketing, au Maroc.',
     cols: { services: 'Nos pôles', company: 'Entreprise', contact: 'Contact' },
     rights: 'Tous droits réservés.',
+    stayText: 'Un projet, une question ? Écrivez-nous, un expert vous répond.', backTop: 'Haut de page', follow: 'Écrivez-nous',
   },
 };
