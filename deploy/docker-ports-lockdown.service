@@ -1,0 +1,13 @@
+[Unit]
+Description=Block direct Internet access to Docker-published ports (Odoo, Strapi, Astro)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/docker-ports-lockdown.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

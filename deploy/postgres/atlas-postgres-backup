@@ -1,0 +1,16 @@
+#!/bin/bash
+# Sauvegarde quotidienne de la base PostgreSQL « atlas » (conteneur atlas-postgres).
+# Lancé chaque nuit à 3 h par /etc/cron.d/atlas-postgres-backup ; garde les 14 dernières sauvegardes.
+# Fichiers : /var/backups/atlas-postgres/atlas-AAAA-MM-JJ_HHMM.sql.gz (lisibles par root uniquement).
+#
+# Restaurer une sauvegarde (ATTENTION : remplace les données actuelles) :
+#   gunzip -c /var/backups/atlas-postgres/atlas-….sql.gz | docker exec -i atlas-postgres psql -U atlas -d atlas
+set -euo pipefail
+DIR=/var/backups/atlas-postgres
+KEEP_DAYS=14
+mkdir -p "$DIR"; chmod 700 "$DIR"
+file="$DIR/atlas-$(date +%F_%H%M).sql.gz"
+docker exec atlas-postgres pg_dump -U atlas -d atlas --clean --if-exists | gzip -9 > "$file.tmp"
+mv "$file.tmp" "$file"; chmod 600 "$file"
+find "$DIR" -name 'atlas-*.sql.gz' -mtime +"$KEEP_DAYS" -delete
+echo "Sauvegarde OK : $file ($(du -h "$file" | cut -f1))"

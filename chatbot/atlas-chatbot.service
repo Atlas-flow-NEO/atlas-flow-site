@@ -1,0 +1,43 @@
+[Unit]
+Description=Atlas NéoDig website assistant (LangGraph + OpenAI)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=chatbot
+Group=chatbot
+WorkingDirectory=/opt/atlas-chatbot
+# Clé et réglages : /etc/atlas-chatbot.env (OPENAI_API_KEY=..., OPENAI_BASE_URL=..., OPENAI_MODEL=...)
+EnvironmentFile=-/etc/atlas-chatbot.env
+ExecStart=/opt/atlas-chatbot/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8100 --workers 1 --proxy-headers
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/atlas-chatbot
+# Durcissement : le service ne peut ni charger de module, ni toucher au noyau, ni ouvrir autre chose que du réseau IP.
+UMask=0077
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+MemoryMax=768M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+# Versions exactes (identiques au serveur) : une mise à jour se fait volontairement, en changeant le numéro ici.
+# requirements.lock contient toutes les dépendances indirectes, pour reconstruire exactement le même environnement.
+langgraph==1.2.24
+langchain-openai==1.8.5
+langchain-core==1.8.4
+openai==3.59.0
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+psycopg[binary]==3.3.9

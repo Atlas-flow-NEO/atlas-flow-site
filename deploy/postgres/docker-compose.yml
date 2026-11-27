@@ -1,0 +1,25 @@
+# Base PostgreSQL des applications Atlas NéoDig (assistant du site, tableau de bord admin…).
+# Séparée de la pile de l'équipe (/opt/atlas-neodig : Odoo, Strapi) pour ne jamais la perturber.
+# Sur le VPS : /opt/atlas-postgres/docker-compose.yml ; mot de passe dans /etc/atlas-postgres.env (jamais dans ce fichier).
+# Accessible uniquement depuis le serveur lui-même (127.0.0.1:5433), jamais depuis Internet.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: atlas-postgres
+    restart: unless-stopped
+    env_file: /etc/atlas-postgres.env
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_DB: atlas
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - atlas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  atlas_pgdata:
