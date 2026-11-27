@@ -1,5 +1,26 @@
 node_modules
 dist
-.env
-*.env
 __pycache__/
+
+# Secrets : jamais dans git (le dépôt GitHub est public)
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+id_*
+*.sqlite
+*.db
+
+# Gros fichiers et archives
+*.zip
+*.mp4
+!public/media/hero.mp4
+*.sql
+*.sql.gz
+*.map
+
+# Réglages locaux
+.claude/

@@ -7,6 +7,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import fr from '../src/content/fr.js';
 
+// JSON placé dans une balise <script> : « < » échappé, pour qu'aucun texte ne puisse fermer la balise.
+const jsonLd = data => JSON.stringify(data).replace(/</g, '\\u003c');
+
 const SITE = 'https://atlasneodig.com';
 const DIST = 'dist';
 const today = new Date().toISOString().slice(0, 10);
@@ -23,6 +26,7 @@ const pages = [
   ...fr.work.cases.map(c => ({ path: `/work/${c.slug}`, title: `${c.name} — Atlas NéoDig`, description: c.summary, priority: '0.6' })),
   { path: '/approach', title: `${fr.approach.title} — Atlas NéoDig`, description: fr.approach.lead, priority: '0.7' },
   { path: '/company', title: `${fr.company.title} — Atlas NéoDig`, description: fr.company.story[0], priority: '0.7' },
+  { path: '/confidentialite', title: `${fr.privacy.title} — Atlas NéoDig`, description: fr.privacy.lead, priority: '0.3' },
   { path: '/contact', title: `${fr.contact.title} — Atlas NéoDig`, description: fr.contact.lead, priority: '0.8' },
 ];
 
@@ -72,8 +76,8 @@ for (const p of pages) {
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${SITE}/icon-512.png">`,
     `<meta name="twitter:card" content="summary">`,
-    p.path === '/' ? `<script type="application/ld+json">${JSON.stringify(website)}</script>` : '',
-    p.path === '/' ? `<script type="application/ld+json">${JSON.stringify(org)}</script>` : '',
+    p.path === '/' ? `<script type="application/ld+json">${jsonLd(website)}</script>` : '',
+    p.path === '/' ? `<script type="application/ld+json">${jsonLd(org)}</script>` : '',
   ].filter(Boolean).join('\n  ');
 
   const html = template

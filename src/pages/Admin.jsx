@@ -245,9 +245,9 @@ function Detail({ lead, onClose, onPatch }) {
           </label>
 
           <div className="adm-actions">
-            {lead.phone && <a className="adm-btn adm-btn-primary" href={'tel:' + lead.phone}>Appeler</a>}
+            {lead.phone && <a className="adm-btn adm-btn-primary" href={'tel:' + lead.phone.replace(/[^\d+]/g, '')}>Appeler</a>}
             {lead.phone && <a className="adm-btn adm-btn-wa" href={waLink(lead.phone)} target="_blank" rel="noreferrer">WhatsApp</a>}
-            {lead.email && <a className="adm-btn adm-btn-ghost-dark" href={'mailto:' + lead.email + '?subject=' + encodeURIComponent('Votre demande de devis — Atlas NéoDig')}>E-mail</a>}
+            {lead.email && <a className="adm-btn adm-btn-ghost-dark" href={'mailto:' + encodeURIComponent(lead.email) + '?subject=' + encodeURIComponent('Votre demande de devis — Atlas NéoDig')}>E-mail</a>}
           </div>
 
           <section>

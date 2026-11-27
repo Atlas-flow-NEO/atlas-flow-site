@@ -3,6 +3,7 @@ import { useTitle } from '../App.jsx';
 import { EMAIL, PHONE, SITE, WHATSAPP } from '../config.js';
 import { Arrow } from '../components/Icons.jsx';
 import { PageHero } from '../components/Corp.jsx';
+import { Link } from '../lib/router.jsx';
 
 // Sans serveur, le formulaire prépare un e-mail dans la messagerie du visiteur.
 // Pour un envoi direct, brancher `submit` sur un service (Formspree, n8n, API).
@@ -45,6 +46,7 @@ export default function Contact({ t }) {
             <div className="form-foot">
               <button type="submit" className="btn btn-primary">{f.send}<Arrow /></button>
               <p className="form-note">{c.note}</p>
+              <p className="form-note">{t.privacy.form} <a href="mailto:atlasneodig@gmail.com">atlasneodig@gmail.com</a> · <Link to="/confidentialite">{t.privacy.link}</Link></p>
             </div>
           </form>
 

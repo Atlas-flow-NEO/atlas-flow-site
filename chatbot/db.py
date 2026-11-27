@@ -67,7 +67,10 @@ def connect() -> psycopg.Connection:
 def init() -> None:
     """Crée la table si besoin et reprend une seule fois les demandes de l'ancienne base SQLite."""
     with connect() as conn:
-        conn.execute(SCHEMA)
+        # Le compte de l'application (atlas_app) n'a pas le droit de créer des tables : le schéma n'est créé
+        # que s'il manque (premier démarrage avec le compte propriétaire).
+        if conn.execute("SELECT to_regclass('public.leads') AS t").fetchone()["t"] is None:
+            conn.execute(SCHEMA)
         empty = conn.execute("SELECT COUNT(*) AS n FROM leads").fetchone()["n"] == 0
         if empty and OLD_SQLITE.exists():
             old = sqlite3.connect(OLD_SQLITE)

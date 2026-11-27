@@ -463,3 +463,10 @@ html { scroll-padding-top: 80px }
   .c-case-title { font-size: 18px }
   .c-case-text { font-size: 14px }
 }
+
+/* ---------- Page Confidentialité ---------- */
+.privacy section { display: grid; gap: 8px; padding-block: 18px; border-top: 1px solid var(--line) }
+.privacy section:first-child { border-top: 0; padding-top: 0 }
+.privacy h3 { font-size: 20px; font-weight: 500; color: var(--ink) }
+.privacy p { font-size: 16.5px }
+.chat-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px }

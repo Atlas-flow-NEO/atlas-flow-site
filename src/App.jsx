@@ -14,6 +14,7 @@ import Approach from './pages/Approach.jsx';
 import Company from './pages/Company.jsx';
 import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Privacy from './pages/Privacy.jsx';
 
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 
@@ -26,6 +27,7 @@ const ROUTES = [
   ['/approach', Approach],
   ['/company', Company],
   ['/contact', Contact],
+  ['/confidentialite', Privacy],
 ];
 
 const read = k => { try { return localStorage.getItem(k); } catch { return null; } };

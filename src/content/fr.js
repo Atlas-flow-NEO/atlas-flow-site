@@ -273,6 +273,35 @@ export default {
   },
 
   cta: { title: 'Parlons de votre projet.', text: 'L’échange est gratuit et sans engagement. Chaque devis est établi selon vos besoins.', btn: 'Demander un devis' },
+  privacy: {
+    title: 'Confidentialité',
+    lead: 'Comment Atlas NéoDig traite les données personnelles recueillies sur ce site, dans le respect de la loi 09-08 relative à la protection des personnes physiques.',
+    link: 'Confidentialité',
+    chat: 'Assistant IA : vos messages sont traités par un fournisseur d’IA (serveurs hors du Maroc). Vos coordonnées servent uniquement à vous recontacter.',
+    form: 'Vos données servent uniquement à répondre à votre demande. Vos droits (loi 09-08) :',
+    updated: 'Dernière mise à jour : novembre 2026',
+    sections: [
+      ['Responsable du traitement', ['Atlas NéoDig, société marocaine de services numériques. Pour toute question sur vos données : atlasneodig@gmail.com.']],
+      ['Données recueillies', [
+        'Assistant du site : vos messages et les coordonnées que vous choisissez de donner (nom, téléphone, e-mail, ville, entreprise, description du projet).',
+        'Formulaire de contact : il ouvre votre propre messagerie ; rien n’est enregistré sur nos serveurs.',
+        'Journaux techniques du serveur : adresse IP, pages demandées, date. Ils servent uniquement à la sécurité du site.',
+      ]],
+      ['Pourquoi', ['Répondre à votre demande, préparer un devis et vous recontacter, et protéger le site contre les abus. Aucune prospection commerciale sans votre accord, aucune revente.']],
+      ['Qui y a accès', [
+        'Uniquement l’équipe Atlas NéoDig, depuis un tableau de bord protégé par mot de passe.',
+        'Pour rédiger ses réponses, l’assistant transmet la conversation à un fournisseur d’intelligence artificielle dont les serveurs sont situés hors du Maroc. N’y indiquez pas d’informations sensibles (pièce d’identité, données bancaires, santé).',
+      ]],
+      ['Combien de temps', [
+        'Demandes de devis : 12 mois au plus (6 mois si le projet n’a pas de suite), puis effacement automatique.',
+        'Conversation avec l’assistant : oubliée après 3 heures d’inactivité ; elle reste aussi dans votre navigateur jusqu’à la fermeture de l’onglet.',
+        'Journaux techniques et sauvegardes : 14 jours.',
+      ]],
+      ['Sécurité', ['Connexion chiffrée (HTTPS), serveurs administrés par notre équipe, base de données inaccessible depuis Internet, accès restreints et sauvegardes quotidiennes.']],
+      ['Cookies et stockage', ['Pas de publicité ni de mesure d’audience, donc pas de bandeau cookies. Votre navigateur garde seulement la langue choisie et la conversation en cours. Les polices sont hébergées sur notre propre serveur.']],
+      ['Vos droits', ['Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression, et vous opposer à leur traitement (articles 7 à 9 de la loi 09-08) en écrivant à atlasneodig@gmail.com. Vous pouvez aussi saisir la CNDP (www.cndp.ma).']],
+    ],
+  },
   footer: {
     tagline: 'Votre partenaire digital. IA, data, web, Odoo, cloud, sécurité et marketing, au Maroc.',
     cols: { services: 'Nos pôles', company: 'Entreprise', contact: 'Contact' },

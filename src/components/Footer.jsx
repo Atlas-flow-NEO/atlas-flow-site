@@ -57,6 +57,7 @@ export default function Footer({ t, lang, setLang }) {
           <p className="ftr3-tag">{f.tagline}</p>
           <div className="ftr3-legal">
             {EMAIL && <a href={'mailto:' + EMAIL} dir="ltr">{EMAIL}</a>}
+            <Link to="/confidentialite">{t.privacy.link}</Link>
             <LangSwitch lang={lang} setLang={setLang} label={t.ui.language} />
             <span>© {new Date().getFullYear()} Atlas NéoDig. {f.rights}</span>
             <button type="button" className="ftr3-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>

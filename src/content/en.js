@@ -271,6 +271,35 @@ export default {
   },
 
   cta: { title: "Let's talk about your project.", text: 'The first conversation is free and without commitment. Every quote is built around your needs.', btn: 'Request a quote' },
+  privacy: {
+    title: 'Privacy',
+    lead: 'How Atlas NéoDig handles the personal data collected on this website, in line with Moroccan law 09-08 on the protection of individuals.',
+    link: 'Privacy',
+    chat: 'AI assistant: your messages are processed by an AI provider (servers outside Morocco). Your contact details are only used to get back to you.',
+    form: 'Your data is only used to answer your request. Your rights (law 09-08):',
+    updated: 'Last updated: November 2026',
+    sections: [
+      ['Data controller', ['Atlas NéoDig, a Moroccan digital services company. For any question about your data: atlasneodig@gmail.com.']],
+      ['Data we collect', [
+        'Website assistant: your messages and the contact details you choose to share (name, phone, email, city, company, project description).',
+        'Contact form: it opens your own email app; nothing is stored on our servers.',
+        'Server logs: IP address, pages requested, date. They are used only to keep the website secure.',
+      ]],
+      ['Why', ['To answer your request, prepare a quote and get back to you, and to protect the website from abuse. No marketing without your consent, and we never sell data.']],
+      ['Who can see it', [
+        'Only the Atlas NéoDig team, through a password-protected dashboard.',
+        'To write its answers, the assistant sends the conversation to an artificial intelligence provider whose servers are outside Morocco. Please do not share sensitive information (ID documents, bank or health details).',
+      ]],
+      ['How long', [
+        'Quote requests: 12 months at most (6 months if the project does not go ahead), then deleted automatically.',
+        'Assistant conversation: forgotten after 3 hours of inactivity; it also stays in your browser until you close the tab.',
+        'Server logs and backups: 14 days.',
+      ]],
+      ['Security', ['Encrypted connection (HTTPS), servers managed by our own team, database not reachable from the Internet, restricted access and daily backups.']],
+      ['Cookies and storage', ['No advertising or audience tracking, so no cookie banner. Your browser only keeps your chosen language and the current conversation. Fonts are served from our own server.']],
+      ['Your rights', ['You can ask to access, correct or delete your data, and object to its processing (articles 7 to 9 of law 09-08), by writing to atlasneodig@gmail.com. You can also contact the CNDP (www.cndp.ma).']],
+    ],
+  },
   footer: {
     tagline: 'Your digital partner. AI, data, web, Odoo, cloud, security and marketing, in Morocco.',
     cols: { services: 'Our practices', company: 'Company', contact: 'Contact' },

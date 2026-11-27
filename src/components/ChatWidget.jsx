@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CHAT from '../content/chat.js';
+import { CONTENT } from '../content/index.js';
+import { Link } from '../lib/router.jsx';
 
 // Assistant du site : bulle flottante + panneau de discussion, relié à /api/chat (LangGraph + OpenAI).
 // La conversation est gardée pour l'onglet (sessionStorage) : elle survit aux changements de page.
@@ -130,7 +132,7 @@ export default function ChatWidget({ lang }) {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
               </button>
             </div>
-            <p className="chat-privacy">{t.privacy}</p>
+            <p className="chat-privacy">{CONTENT[lang]?.privacy.chat || t.privacy} <Link to="/confidentialite">{CONTENT[lang]?.privacy.link}</Link></p>
           </form>
         </section>
       )}
